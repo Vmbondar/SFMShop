@@ -23,12 +23,17 @@ class Product:
 
         return self.price * self.quantity
     
-    def sell(self, amount):
+    def sell(self, amount):                     # Продажа товара
         if self.quantity < amount:
             raise InsufficientStockError(
                 f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}"
             )
         self.quantity = self.quantity - amount
+
+
+    def apply_discount(self, discount):                     #Проверка git
+        self.price = self.price * (1 - discount)
+        return self.price
 
 
     def __str__(self):
