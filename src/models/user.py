@@ -9,7 +9,7 @@ class User:
             raise ValueError("Неверный формат email")
         self._email = email
 
-    def set_email(self, email):
+    def set_email(self, email):                     #Валидация email
         if '@' not in email:
             raise ValidationError("Неверный формат email")
         self._email = email
