@@ -19,7 +19,7 @@ class Product:
             raise ValidationError("Цена не может быть отрицательной")
         self.price = price
 
-    def get_total_price(self):
+    def get_total_price(self):              # Получение общей стоимости товара
 
         return self.price * self.quantity
     
