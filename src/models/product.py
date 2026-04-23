@@ -41,6 +41,9 @@ class Product:                                      # Класс Продукт�
         return self.price * self.quantity + shipping_price
 
 
+    def get_category(self):                             #Тестовый метод 2
+        pass
+
     def __str__(self):
         return f'Товар: {self.name}, Цена: {self.price} руб., Количество: {self.quantity}'
     
