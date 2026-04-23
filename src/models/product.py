@@ -1,7 +1,7 @@
 from src.models.exceptions import NegativePriceError, InsufficientStockError, ValidationError
 
 
-class Product:
+class Product:                                      # Класс Продукта
     def __init__(self, name, price, quantity):
         
         self.name = name
