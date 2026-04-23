@@ -1,6 +1,6 @@
 from src.models.exceptions import ValidationError
 
-class User:
+class User:                                         # Класс Юзер
 
     def __init__(self, name, email):
         
