@@ -35,6 +35,10 @@ class Product:                                      # Класс Продукт�
     def apply_discount(self, discount):                     #Проверка git
         self.price = self.price * (1 - discount)
         return self.price
+    
+
+    def calculate_shipping(self,shipping_price):            # Тестовый метод
+        return self.price * self.quantity + shipping_price
 
 
     def __str__(self):
