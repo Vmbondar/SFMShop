@@ -1,0 +1,191 @@
+diff --git a/git_branches.txt b/git_branches.txt
+new file mode 100644
+index 0000000..6d6423e
+--- /dev/null
++++ b/git_branches.txt
+@@ -0,0 +1,11 @@
++  feature/add-discount-system
++  feature/add-email-validation
++  feature/add-shipping
++  feature/test
++  feature/test-conflict
++  feature/test-rebase
++  feature/test-stash
++* master
++  remotes/origin/feature/add-email-validation
++  remotes/origin/feature/add-shipping
++  remotes/origin/master
+diff --git a/git_history.txt b/git_history.txt
+new file mode 100644
+index 0000000..930749c
+--- /dev/null
++++ b/git_history.txt
+@@ -0,0 +1,16 @@
++*   4fac4c5 Merge branch 'master' into feature/add-shipping
++|\  
++| * e659007 Добавлен метод get_category в Product
++* | 2e97002 Добавлен метод calculate_shipping в Product
++* | 40d66b7 Изменен класс Продукт
++|/  
++* a3b7466 Изменен класс Юзер
++*   6d8b676 Разрешен конфликт в get_total_price
++|\  
++| * e0939a9 Изменен метод get_total_price в feature/test-conflict
++| * 915297a Добавлена валидация email в класс User
++| * 41d6ed2 Добавлена система скидок в класс Product
++| * d273dea Добавлен .gitignore
++* | c3057d1 Изменен метод get_total_price в main
++|/  
++* ffb975f Инициализация проекта SFMShop
+diff --git a/git_statistics.txt b/git_statistics.txt
+new file mode 100644
+index 0000000..ed31da9
+--- /dev/null
++++ b/git_statistics.txt
+@@ -0,0 +1,101 @@
++commit e65900799d6f809daa0141c03f52ce6810fec4c6
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 23 14:51:27 2026 +0300
++
++    Добавлен метод get_category в Product
++
++ src/models/product.py | 3 +++
++ 1 file changed, 3 insertions(+)
++
++commit a3b7466298c7959d529b027b7c43eccafe72f6b7
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 23 14:02:34 2026 +0300
++
++    Изменен класс Юзер
++
++ src/models/user.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++commit 6d8b6765b39c8dae2c4db4a85674f3390982a0c1
++Merge: c3057d1 e0939a9
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 23 13:54:31 2026 +0300
++
++    Разрешен конфликт в get_total_price
++
++commit c3057d14a71dc115b0ef4b968e35b87792a54c38
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 23 13:49:27 2026 +0300
++
++    Изменен метод get_total_price в main
++
++ src/models/product.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++commit e0939a90731724a644266df995022f148c0a3a70
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 23 13:47:22 2026 +0300
++
++    Изменен метод get_total_price в feature/test-conflict
++
++ src/models/product.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++commit 915297ae779231a6e8e84c36a9f3c3eb2862b99c
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 16 20:54:28 2026 +0300
++
++    Добавлена валидация email в класс User
++
++ src/models/user.py | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++commit 41d6ed28e078e12f34c7545a159eacf824d9e042
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 16 17:43:18 2026 +0300
++
++    Добавлена система скидок в класс Product
++
++ src/models/product.py | 7 ++++++-
++ 1 file changed, 6 insertions(+), 1 deletion(-)
++
++commit d273dea33726becd6d620fa2db64f0ce7caf1474
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 16 17:28:36 2026 +0300
++
++    Добавлен .gitignore
++
++ .gitignore | 0
++ 1 file changed, 0 insertions(+), 0 deletions(-)
++
++commit ffb975f36b4ddf4fd97fefeef680c529684bec8b
++Author: vmbondar <vadimbondar999@gmail.com>
++Date:   Thu Apr 16 17:24:00 2026 +0300
++
++    Инициализация проекта SFMShop
++
++ .DS_Store                                          | Bin 0 -> 6148 bytes
++ README.md                                          |   6 ++
++ data/orders.txt                                    |   5 +
++ data/processed_orders_report.txt                   |   4 +
++ main.py                                            |  89 +++++++++++++++++
++ requirements.txt                                   |   0
++ src/__init__.py                                    |   0
++ src/__pycache__/__init__.cpython-313.pyc           | Bin 0 -> 149 bytes
++ src/models/__init__.py                             |   0
++ src/models/__pycache__/__init__.cpython-313.pyc    | Bin 0 -> 156 bytes
++ src/models/__pycache__/exceptions.cpython-313.pyc  | Bin 0 -> 1411 bytes
++ src/models/__pycache__/order.cpython-313.pyc       | Bin 0 -> 1771 bytes
++ src/models/__pycache__/payment.cpython-313.pyc     | Bin 0 -> 2102 bytes
++ src/models/__pycache__/product.cpython-313.pyc     | Bin 0 -> 2961 bytes
++ src/models/__pycache__/user.cpython-313.pyc        | Bin 0 -> 1323 bytes
++ src/models/exceptions.py                           |  29 ++++++
++ src/models/order.py                                |  25 +++++
++ src/models/payment.py                              |  28 ++++++
++ src/models/product.py                              |  50 ++++++++++
++ src/models/user.py                                 |  24 +++++
++ src/utils/__init__.py                              |   0
++ src/utils/__pycache__/__init__.cpython-313.pyc     | Bin 0 -> 155 bytes
++ .../__pycache__/order_processor.cpython-313.pyc    | Bin 0 -> 4347 bytes
++ src/utils/order_processor.py                       | 107 +++++++++++++++++++++
++ 24 files changed, 367 insertions(+)
+diff --git a/git_workflow_summary.md b/git_workflow_summary.md
+new file mode 100644
+index 0000000..1354f02
+--- /dev/null
++++ b/git_workflow_summary.md
+@@ -0,0 +1,29 @@
++# Git Workflow для проекта SFMShop
++
++## Использованные команды Git
++- git init - инициализация репозитория
++- git add - добавление файлов в staging area
++- git checkout -b - создание и переключение на новую ветку
++- git rebase - перебазирование коммитов в другую ветку(линейная история)
++- git merge - слияние двух веток
++- git commit - создание коммита, сохранение измений
++- git push - отправка изменений в удаленный репозиторий
++- git pull - обновить изменения из удаленного репозитория
++- git log - история коммитов
++- git branch - показать и создать ветки
++
++
++## Созданные ветки
++- main - основная ветка проекта
++- feature/add-discount-system - ветка для системы скидок
++- feature/test-conflict - ветка для намеренного создания конфликта перед слиянием в master
++- feature/test-rebase - ветка для тестирования команды rebase
++- feature/add-email-validation - ветка для добавления метода валидации email
++- feature/test-stash - тестирование команды git stash, добавление .gitignore
++
++## Разрешенные конфликты
++- Конфликт в src/models/product.py при слиянии feature/test-conflict
++объединены версии get_total_price
++
++## Стратегия работы с ветками
++...
+\ No newline at end of file
+diff --git a/src/utils/logger.py b/src/utils/logger.py
+new file mode 100644
+index 0000000..fa01b63
+--- /dev/null
++++ b/src/utils/logger.py
+@@ -0,0 +1,2 @@
++def add_logging():      # Добавлена система логирования
++    pass
+\ No newline at end of file
