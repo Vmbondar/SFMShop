@@ -17,9 +17,9 @@ class Order:
     
     def add_product(self, product):
         if not isinstance(product, Product):
-            raise InvalidOrderError('Не является объектом класса Product')
+            raise KeyError("Товар не найден")
         self.products.append(product)
     
-    def __str__(self):
-        return f'Заказ пользователя {self.user} на сумму {self.total} руб.'
+    # def __str__(self):
+    #     return f'Заказ пользователя {self.user} на сумму {self.total} руб.'
     
