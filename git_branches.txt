@@ -1,0 +1,11 @@
+  feature/add-discount-system
+  feature/add-email-validation
+  feature/add-shipping
+  feature/test
+  feature/test-conflict
+  feature/test-rebase
+  feature/test-stash
+* master
+  remotes/origin/feature/add-email-validation
+  remotes/origin/feature/add-shipping
+  remotes/origin/master
