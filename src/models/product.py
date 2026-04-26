@@ -1,7 +1,7 @@
 from src.models.exceptions import NegativePriceError, InsufficientStockError, ValidationError
 
 
-class Product:
+class Product:                                      # Класс Продукта
     def __init__(self, name, price, quantity):
         
         self.name = name
@@ -35,6 +35,10 @@ class Product:
     def apply_discount(self, discount):                     #Проверка git
         self.price = self.price * (1 - discount)
         return self.price
+    
+
+    def calculate_shipping(self,shipping_price):            # Тестовый метод
+        return self.price * self.quantity + shipping_price
 
 
     def get_category(self):                             #Тестовый метод 2
