@@ -10,7 +10,7 @@ class Product:                                      # Класс Продукт�
         
         self.price = price
 
-        if self.quantity < 0:
+        if quantity < 0:
             raise ValidationError("Количество товара не может быть отрицательным")
         self.quantity = quantity
 
