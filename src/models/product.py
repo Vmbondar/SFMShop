@@ -1,63 +1,29 @@
-from src.models.exceptions import NegativePriceError, InsufficientStockError, ValidationError
+from src.models.descriptors import PositiveNumber, CachedProperty
+from src.models.mixins import LoggableMixin, SerializableMixin
+from src.models.metaclasses import ModelMeta
 
+class Product(LoggableMixin, SerializableMixin, metaclass=ModelMeta):
+    """Модель товара: только данные."""
 
-class Product:                                      # Класс Продукта
+    price = PositiveNumber()
+    quantity = PositiveNumber()
+
     def __init__(self, name, price, quantity):
-        
         self.name = name
-        if price < 0:
-            raise NegativePriceError("Цена не может быть отрицательной")
-        
         self.price = price
-
-        if quantity < 0:
-            raise ValidationError("Количество товара не может быть отрицательным")
         self.quantity = quantity
 
-    def set_price(self, price):
-        if price < 0:
-            raise ValidationError("Цена не может быть отрицательной")
-        self.price = price
-
-
-    def get_total_price(self):              # Получение общей стоимости товара
-
+    @CachedProperty
+    def total_value(self):
+        """Общая стоимость позиции с кэшированием"""
+        print("Вычисление total_value...")
         return self.price * self.quantity
-    
-    def sell(self, amount):                     # Продажа товара
-        if self.quantity < amount:
-            raise InsufficientStockError(
-                f"Товара недостаточно. На складе: {self.quantity}, требуется: {amount}"
-            )
-        self.quantity = self.quantity - amount
-
-
-    def apply_discount(self, discount):                     #Проверка git
-        self.price = self.price * (1 - discount)
-        return self.price
-    
-
-    def calculate_shipping(self,shipping_price):            # Тестовый метод
-        return self.price * self.quantity + shipping_price
-
-
-    def get_category(self):                             #Тестовый метод 2
-        pass
 
     def __str__(self):
-        return f'Товар: {self.name}, Цена: {self.price} руб., Количество: {self.quantity}'
-    
-    def __repr__(self):
-        return "Product('" + self.name + "', " + str(self.price) + ", " + str(self.quantity) + ")"
-    
-    def __lt__(self, other):
-        if not isinstance(other, Product):
-            return NotImplemented
-        return self.price < other.price
-    
-    def __eq__(self, other):
-        if not isinstance(other, Product):
-            return False
-        return self.name == other.name and self.price == other.price
-    
-    
+        return f"{self.name}: {self.price} x {self.quantity}"
+
+if __name__ == "__main__":
+    product = Product("Ноутбук", 1000, 10)
+
+    print(product.total_value)
+    print(product.total_value)

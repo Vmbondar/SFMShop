@@ -1,28 +1,88 @@
-class Payment:
+from abc import ABC, abstractmethod
 
-    def __init__(self, amount):
+from src.models.mixins import LoggableMixin, SerializableMixin
+
+
+class Payment(ABC):
+    """Абстрактный платёж: хранит данные и задаёт контракт для всех способов оплаты."""
+
+    def __init__(self, order_id, amount):
+        super().__init__()
+        self.order_id = order_id
         self.amount = amount
+        self.status = "pending"
 
-    def process_payment(self):
-        raise NotImplementedError
-    
+    @abstractmethod
+    def process(self):
+        """Провести платёж"""
+        pass
 
-class CardPayment(Payment):
+    @abstractmethod
+    def calculate_fee(self):
+        """Комиссия способа оплаты"""
+        pass
 
-    def __init__(self, amount, card_number):
-        super().__init__(amount)
-        self.__card_numder = card_number
+    def total(self):
+        """Сумма к списанию вместе с комиссией"""
+        return self.amount + self.calculate_fee()
 
-    def process_payment(self):
-        return f'Оплата картой {self.__card_numder[-4:]}: {self.amount} руб.'
-    
 
-class PayPalPayment(Payment):
-    def __init__(self, amount, email):
-        super().__init__(amount)
-        self.email = email
+class CardPayment(LoggableMixin, SerializableMixin, Payment):
+    """Оплата картой"""
 
-    def process_payment(self):
-        return f'Оплата PayPal ({self.email}): {self.amount} руб.'
-    
+    def __init__(self, order_id, amount):
+        super().__init__(order_id, amount)
+        self.log(f"Создан платёж по карте: {amount}")
 
+    def calculate_fee(self):
+        if self.amount > 10000:
+            return self.amount * 0.02
+        return self.amount * 0.03
+
+    def process(self):
+        self.log(f"Обработка платежа по карте на сумму: {self.total()} рублей")
+        self.status = "completed"
+        return True
+
+
+class PayPalPayment(LoggableMixin, SerializableMixin, Payment):
+    """Оплата через PayPal"""
+
+    def __init__(self, order_id, amount):
+        super().__init__(order_id, amount)
+        self.log(f"Создан платёж PayPal: {amount}")
+
+    def calculate_fee(self):
+        return self.amount * 0.035
+
+    def process(self):
+        self.log(f"Обработка платежа PayPal на сумму: {self.total()} рублей")
+        self.status = "completed"
+        return True
+
+
+class BankTransferPayment(LoggableMixin, SerializableMixin, Payment):
+    """Банковский перевод"""
+
+    def __init__(self, order_id, amount):
+        super().__init__(order_id, amount)
+        self.log(f"Создан банковский перевод: {amount}")
+
+    def calculate_fee(self):
+        return 50.0
+
+    def process(self):
+        self.log(f"Банковский перевод на сумму: {self.total()} рублей")
+        self.status = "completed"
+        return True
+
+
+if __name__ == "__main__":
+
+    print("MRO класса CardPayment:")
+    for cls in CardPayment.mro():
+        print("   ", cls.__name__)
+
+    payment = CardPayment(order_id=1, amount=15000)
+    payment.process()
+    print(payment.to_json())

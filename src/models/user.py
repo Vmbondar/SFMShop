@@ -1,24 +1,14 @@
-from src.models.exceptions import ValidationError
+from src.models.descriptors import PositiveNumber
+from src.models.metaclasses import ModelMeta
 
-class User:                                         # Класс Юзер
+class User(metaclass=ModelMeta):
+    balance = PositiveNumber()                                  
 
-    def __init__(self, name, email):
-        
+    def __init__(self, user_id, name, email, age, balance):
+        self.user_id = user_id
         self.name = name
-        if '@' not in email:
-            raise ValueError("Неверный формат email")
-        self._email = email
-
-    def set_email(self, email):                     #Валидация email
-        if '@' not in email:
-            raise ValidationError("Неверный формат email")
-        self._email = email
-
-    def get_email(self):
-        return self._email
-    
-    def get_info(self):
-
-        return f'Пользователь: {self.name}, Email: {self.email}'
-    
-    
+        self.email = email
+        self.age = age
+        self.balance = balance
+        self.orders = []
+        self.is_active = True
