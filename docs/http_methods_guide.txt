@@ -1,0 +1,114 @@
+=== 1. Получение списка товаров ===
+Метод:  GET
+Путь:   /products
+Статус: 200 OK
+
+Запрос:
+  GET /products HTTP/1.1
+  Host: sfmshop.com
+
+Ответ:
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  [
+    {"id": 1, "name": "Ноутбук", "price": 50000},
+    {"id": 2, "name": "Мышь", "price": 1500}
+  ]
+
+  === 2. Получение товара по ID ===
+Метод:  GET
+Путь:   /products/1
+Статус: 200 OK (найден) / 404 Not Found (не найден)
+
+Запрос:
+  GET /products/1 HTTP/1.1
+  Host: sfmshop.com
+
+Ответ (если найден):
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  {"id": 1, "name": "Ноутбук", "price": 50000}
+
+Ответ (если не найден):
+  HTTP/1.1 404 Not Found
+  Content-Type: application/json
+
+  {"error": "Товар с id=1 не найден"}
+
+  === 3. Создание нового заказа ===
+Метод:  POST
+Путь:   /orders
+Статус: 201 Created
+
+Запрос:
+  POST /orders HTTP/1.1
+  Host: sfmshop.com
+  Content-Type: application/json
+
+  {
+    "user_id": 1,
+    "product_id": 2,
+    "quantity": 1
+  }
+
+Ответ:
+  HTTP/1.1 201 Created
+  Content-Type: application/json
+
+  {"id": 5, "message": "Заказ создан"}
+
+  === 4. Обновление данных товара ===
+Метод:  PUT
+Путь:   /products/1
+Статус: 200 OK
+
+Запрос:
+  PUT /products/1 HTTP/1.1
+  Host: sfmshop.com
+  Content-Type: application/json
+
+  {
+    "name": "Ноутбук обновленный",
+    "price": 45000
+  }
+
+Ответ:
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  {"id": 1, "name": "Ноутбук обновленный", "price": 45000}
+
+  === 5. Удаление товара ===
+Метод:  DELETE
+Путь:   /products/1
+Статус: 200 OK
+
+Запрос:
+  DELETE /products/1 HTTP/1.1
+  Host: sfmshop.com
+
+Ответ:
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  {"message": "Товар с id=1 удалён"}
+
+  === 6. Получение заказов пользователя ===
+Метод:  GET
+Путь:   /users/1/orders
+Статус: 200 OK
+
+Запрос:
+  GET /users/1/orders HTTP/1.1
+  Host: sfmshop.com
+
+Ответ:
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  [
+    {"id": 1, "product_id": 2, "quantity": 1, "status": "pending"},
+    {"id": 2, "product_id": 5, "quantity": 3, "status": "delivered"}
+  ]

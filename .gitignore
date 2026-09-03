@@ -8,7 +8,7 @@ __pycache__/
 .env
 
 # Виртуальное окружение Python
-venv/
+.venv/
 
 # Файлы логов
 *.log

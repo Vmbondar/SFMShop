@@ -1,0 +1,196 @@
+=== GET /products — Список товаров ===
+Метод:  GET
+Путь:   /products
+
+Query parameters:
+  page  (число) — номер страницы, по умолчанию 1
+  limit (число) — количество товаров на странице, по умолчанию 10
+
+Пример запроса:
+  GET /products?page=1&limit=10 HTTP/1.1
+  Host: sfmshop.com
+
+Статусы ответов:
+  200 OK  — список товаров успешно получен
+  500     — внутренняя ошибка сервера
+
+Пример ответа (200 OK):
+  HTTP/1.1 200 OK
+  Content-Type: application/json
+
+  [
+    {"id": 1, "name": "Ноутбук", "price": 50000},
+    {"id": 2, "name": "Мышь", "price": 1500}
+  ]
+
+
+=== GET /products/{id} — Товар по ID ===
+Метод:  GET
+Путь:   /products/{id}
+
+Path parameters:
+  id (число) — ID товара
+
+Пример запроса:
+  GET /products/1 HTTP/1.1
+  Host: sfmshop.com
+
+Статусы ответов:
+  200 OK       — товар найден
+  404 Not Found — товар с таким ID не существует
+  500          — внутренняя ошибка сервера
+
+Пример ответа (200 OK):
+  {"id": 1, "name": "Ноутбук", "price": 50000}
+
+Пример ответа (404):
+  {"error": "Товар с id=1 не найден"}
+
+
+=== POST /products — Создание товара ===
+Метод:  POST
+Путь:   /products
+
+Тело запроса (JSON):
+  {
+    "name":     "Ноутбук",
+    "price":    50000,
+    "quantity": 10
+  }
+
+Пример запроса:
+  POST /products HTTP/1.1
+  Host: sfmshop.com
+  Content-Type: application/json
+
+  {
+    "name":     "Ноутбук",
+    "price":    50000,
+    "quantity": 10
+  }
+
+Статусы ответов:
+  201 Created  — товар успешно создан
+  400 Bad Request — не переданы обязательные поля или неверный формат
+  500          — внутренняя ошибка сервера
+
+Пример ответа (201):
+  {"id": 3, "name": "Ноутбук", "price": 50000, "quantity": 10}
+
+Пример ответа (400):
+  {"error": "Поле name обязательно"}
+
+
+=== PUT /products/{id} — Обновление товара ===
+Метод:  PUT
+Путь:   /products/{id}
+
+Path parameters:
+  id (число) — ID товара
+
+Тело запроса (JSON):
+  {
+    "name":     "Ноутбук обновленный",
+    "price":    45000,
+    "quantity": 5
+  }
+
+Пример запроса:
+  PUT /products/1 HTTP/1.1
+  Host: sfmshop.com
+  Content-Type: application/json
+
+  {
+    "name":     "Ноутбук обновленный",
+    "price":    45000,
+    "quantity": 5
+  }
+
+Статусы ответов:
+  200 OK        — товар успешно обновлён
+  400 Bad Request — неверный формат данных
+  404 Not Found  — товар с таким ID не найден
+  500           — внутренняя ошибка сервера
+
+Пример ответа (200):
+  {"id": 1, "name": "Ноутбук обновленный", "price": 45000, "quantity": 5}
+
+Пример ответа (404):
+  {"error": "Товар с id=1 не найден"}
+
+
+=== DELETE /products/{id} — Удаление товара ===
+Метод:  DELETE
+Путь:   /products/{id}
+
+Path parameters:
+  id (число) — ID товара
+
+Пример запроса:
+  DELETE /products/1 HTTP/1.1
+  Host: sfmshop.com
+
+Статусы ответов:
+  200 OK        — товар успешно удалён
+  404 Not Found  — товар с таким ID не найден
+  500           — внутренняя ошибка сервера
+
+Пример ответа (200):
+  {"message": "Товар с id=1 удалён"}
+
+Пример ответа (404):
+  {"error": "Товар с id=1 не найден"}
+
+
+=== GET /orders — Список заказов ===
+Метод:  GET
+Путь:   /orders
+
+Query parameters:
+  page  (число) — номер страницы, по умолчанию 1
+  limit (число) — количество заказов на странице, по умолчанию 10
+
+Пример запроса:
+  GET /orders?page=1&limit=10 HTTP/1.1
+  Host: sfmshop.com
+
+Статусы ответов:
+  200 OK        — список заказов (может быть пустым [])
+  400 Bad Request — неверный формат параметров
+  500           — внутренняя ошибка сервера
+
+Пример ответа (200):
+  [
+    {"id": 1, "user_id": 1, "product_id": 2, "quantity": 1, "status": "pending"},
+    {"id": 2, "user_id": 3, "product_id": 5, "quantity": 2, "status": "delivered"}
+  ]
+
+
+=== GET /users/{id}/orders — Заказы пользователя ===
+Метод:  GET
+Путь:   /users/{id}/orders
+
+Path parameters:
+  id (число) — ID пользователя
+
+Query parameters:
+  page  (число) — номер страницы, по умолчанию 1
+  limit (число) — количество заказов на странице, по умолчанию 10
+
+Пример запроса:
+  GET /users/1/orders?page=1&limit=10 HTTP/1.1
+  Host: sfmshop.com
+
+Статусы ответов:
+  200 OK        — список заказов пользователя (может быть пустым [])
+  404 Not Found  — пользователь с таким ID не найден
+  500           — внутренняя ошибка сервера
+
+Пример ответа (200):
+  [
+    {"id": 1, "product_id": 2, "quantity": 1, "status": "pending"},
+    {"id": 2, "product_id": 5, "quantity": 3, "status": "delivered"}
+  ]
+
+Пример ответа (404):
+  {"error": "Пользователь с id=1 не найден"}
